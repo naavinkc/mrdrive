@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MrDrive - Your All-in-One Tool Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E86AB;
+            --secondary: #A23B72;
+            --accent: #F18F01;
+            --dark: #1B1B1E;
+            --light: #F7F7F7;
+            --card-bg: #FFFFFF;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: 3px solid white;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Ad Container Styles */
+        .ad-container {
+            text-align: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px var(--shadow);
+            border: 1px dashed var(--primary);
+        }
+        
+        .ad-label {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .ad-placeholder {
+            width: 100%;
+            min-height: 90px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .intro h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .tool-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tool-card h3 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .tool-card p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .tool-input {
+            width: 100%;
+            padding: 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .tool-input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(46, 134, 171, 0.2);
+        }
+        
+        .tool-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .tool-button i {
+            margin-right: 8px;
+        }
+        
+        .tool-button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .result {
+            margin-top: 1.2rem;
+            padding: 1.2rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+                font-size: 1.6rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .tool-button {
+                width: 100%;
+            }
+            
+            .ad-container {
+                margin: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo">MD</div>
+            <h1>MrDrive</h1>
+        </div>
+        <p class="tagline">Your all-in-one solution for everyday tools - simple, fast, and free!</p>
+    </header>
+    
+    <div class="container">
+        <!-- Position 1: Top Banner Ad (Highest Visibility) -->
+        <div class="ad-container">
+            <div class="ad-label">Advertisement</div>
+            <div id="container-top-ad">
+                <script async="async" data-cfasync="false" src="//pl27839496.effectivegatecpm.com/1c16ebf5638be06442e870806be49271/invoke.js"></script>
+                <div id="container-1c16ebf5638be06442e870806be49271"></div>
+            </div>
+        </div>
+        
+        <div class="intro">
+            <h2>Welcome to MrDrive</h2>
+            <p>Access a collection of useful tools for everyday tasks. All tools are completely free and work directly in your browser with no installation required.</p>
+        </div>
+        
+        <div class="tools-grid">
+            <!-- Text Tools -->
+            <div class="tool-card">
+                <h3><i class="fas fa-font"></i> Text Case Converter</h3>
+                <p>Convert your text to uppercase, lowercase, or title case with a single click.</p>
+                <textarea class="tool-input" id="textInput" placeholder="Enter your text here..." rows="4"></textarea>
+                <div class="button-group">
+                    <button class="tool-button" onclick="convertText('upper')"><i class="fas fa-text-height"></i> UPPERCASE</button>
+                    <button class="tool-button" onclick="convertText('lower')"><i class="fas fa-text-height"></i> lowercase</button>
+                    <button class="tool-button" onclick="convertText('title')"><i class="fas fa-heading"></i> Title Case</button>
+                </div>
+                <div class="result" id="textResult"></div>
+            </div>
+            
+            <!-- Word Counter -->
+            <div class="tool-card">
+                <h3><i class="fas fa-calculator"></i> Word & Character Counter</h3>
+                <p>Count words, characters, and sentences in your text instantly.</p>
+                <textarea class="tool-input" id="counterInput" placeholder="Enter your text here..." rows="4"></textarea>
+                <button class="tool-button" onclick="countText()"><i class="fas fa-calculator"></i> Count Text</button>
+                <div class="result" id="counterResult"></div>
+            </div>
+            
+            <!-- Position 2: Middle of Tools (Good Engagement) -->
+            <div class="ad-container">
+                <div class="ad-label">Advertisement</div>
+                <div id="container-middle-ad">
+                    <script async="async" data-cfasync="false" src="//pl27839496.effectivegatecpm.com/1c16ebf5638be06442e870806be49271/invoke.js"></script>
+                    <div id="container-1c16ebf5638be06442e870806be49271"></div>
+                </div>
+            </div>
+            
+            <!-- Number Converter -->
+            <div class="tool-card">
+                <h3><i class="fas fa-exchange-alt"></i> Number Base Converter</h3>
+                <p>Convert numbers between decimal, binary, and hexadecimal formats.</p>
+                <input type="text" class="tool-input" id="numberInput" placeholder="Enter a number">
+                <select class="tool-input" id="fromBase">
+                    <option value="10">Decimal</option>
+                    <option value="2">Binary</option>
+                    <option value="16">Hexadecimal</option>
+                </select>
+                <button class="tool-button" onclick="convertNumber()"><i class="fas fa-sync-alt"></i> Convert</button>
+                <div class="result" id="numberResult"></div>
+            </div>
+            
+            <!-- Color Converter -->
+            <div class="tool-card">
+                <h3><i class="fas fa-palette"></i> Color Converter</h3>
+                <p>Convert between HEX and RGB color codes with live preview.</p>
+                <input type="text" class="tool-input" id="colorInput" placeholder="Enter HEX or RGB color">
+                <button class="tool-button" onclick="convertColor()"><i class="fas fa-palette"></i> Convert Color</button>
+                <div class="result" id="colorResult"></div>
+                <div id="colorPreview" style="width: 100%; height: 50px; margin-top: 15px; border-radius: 8px; border: 1px solid #ddd; display: none;"></div>
+            </div>
+            
+            <!-- Unit Converter -->
+            <div class="tool-card">
+                <h3><i class="fas fa-ruler-combined"></i> Unit Converter</h3>
+                <p>Convert between different units of length measurement.</p>
+                <input type="number" class="tool-input" id="unitValue" placeholder="Enter value">
+                <select class="tool-input" id="unitFrom">
+                    <option value="cm">Centimeters</option>
+                    <option value="m">Meters</option>
+                    <option value="km">Kilometers</option>
+                    <option value="in">Inches</option>
+                    <option value="ft">Feet</option>
+                    <option value="mi">Miles</option>
+                </select>
+                <select class="tool-input" id="unitTo">
+                    <option value="cm">Centimeters</option>
+                    <option value="m">Meters</option>
+                    <option value="km">Kilometers</option>
+                    <option value="in">Inches</option>
+                    <option value="ft">Feet</option>
+                    <option value="mi">Miles</option>
+                </select>
+                <button class="tool-button" onclick="convertUnit()"><i class="fas fa-exchange-alt"></i> Convert Unit</button>
+                <div class="result" id="unitResult"></div>
+            </div>
+            
+            <!-- Age Calculator -->
+            <div class="tool-card">
+                <h3><i class="fas fa-birthday-cake"></i> Age Calculator</h3>
+                <p>Calculate your exact age in years, months, and days.</p>
+                <input type="date" class="tool-input" id="birthDate">
+                <button class="tool-button" onclick="calculateAge()"><i class="fas fa-calculator"></i> Calculate Age</button>
+                <div class="result" id="ageResult"></div>
+            </div>
+        </div>
+        
+        <!-- Position 3: Bottom of Page (Exit Intent) -->
+        <div class="ad-container">
+            <div class="ad-label">Advertisement</div>
+            <div id="container-bottom-ad">
+                <script async="async" data-cfasync="false" src="//pl27839496.effectivegatecpm.com/1c16ebf5638be06442e870806be49271/invoke.js"></script>
+                <div id="container-1c16ebf5638be06442e870806be49271"></div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <p>Mrdrive &copy; 2024 - All your tools in one place</p>
+            <p>Simple, Fast, and Free to use!</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Text Case Converter
+        function convertText(type) {
+            const input = document.getElementById('textInput').value;
+            let result = '';
+            
+            if (type === 'upper') {
+                result = input.toUpperCase();
+            } else if (type === 'lower') {
+                result = input.toLowerCase();
+            } else if (type === 'title') {
+                result = input.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+            }
+            
+            document.getElementById('textResult').innerText = result;
+            document.getElementById('textResult').style.display = 'block';
+        }
+        
+        // Word Counter
+        function countText() {
+            const input = document.getElementById('counterInput').value;
+            const words = input.trim() === '' ? 0 : input.trim().split(/\s+/).length;
+            const characters = input.length;
+            const charactersNoSpaces = input.replace(/\s/g, '').length;
+            const sentences = input.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            
+            document.getElementById('counterResult').innerHTML = `
+                <strong>Words:</strong> ${words}<br>
+                <strong>Characters (with spaces):</strong> ${characters}<br>
+                <strong>Characters (no spaces):</strong> ${charactersNoSpaces}<br>
+                <strong>Sentences:</strong> ${sentences}
+            `;
+            document.getElementById('counterResult').style.display = 'block';
+        }
+        
+        // Number Base Converter
+        function convertNumber() {
+            const input = document.getElementById('numberInput').value;
+            const fromBase = parseInt(document.getElementById('fromBase').value);
+            
+            try {
+                const decimalValue = parseInt(input, fromBase);
+                
+                if (isNaN(decimalValue)) {
+                    throw new Error('Invalid number for selected base');
+                }
+                
+                const binary = decimalValue.toString(2);
+                const hex = decimalValue.toString(16).toUpperCase();
+                
+                document.getElementById('numberResult').innerHTML = `
+                    <strong>Decimal:</strong> ${decimalValue}<br>
+                    <strong>Binary:</strong> ${binary}<br>
+                    <strong>Hexadecimal:</strong> ${hex}
+                `;
+                document.getElementById('numberResult').style.display = 'block';
+            } catch (e) {
+                document.getElementById('numberResult').innerText = 'Error: Please enter a valid number for the selected base';
+                document.getElementById('numberResult').style.display = 'block';
+            }
+        }
+        
+        // Color Converter
+        function convertColor() {
+            const input = document.getElementById('colorInput').value.trim();
+            const preview = document.getElementById('colorPreview');
+            
+            // Check if it's a HEX color
+            if (input.startsWith('#') && (input.length === 4 || input.length === 7)) {
+                // Convert HEX to RGB
+                let hex = input.substring(1);
+                if (hex.length === 3) {
+                    hex = hex.split('').map(c => c + c).join('');
+                }
+                
+                const r = parseInt(hex.substring(0, 2), 16);
+                const g = parseInt(hex.substring(2, 4), 16);
+                const b = parseInt(hex.substring(4, 6), 16);
+                
+                document.getElementById('colorResult').innerHTML = `
+                    <strong>HEX:</strong> ${input.toUpperCase()}<br>
+                    <strong>RGB:</strong> rgb(${r}, ${g}, ${b})
+                `;
+                preview.style.backgroundColor = input;
+                preview.style.display = 'block';
+            } 
+            // Check if it's an RGB color
+            else if (input.startsWith('rgb')) {
+                const rgbValues = input.match(/\d+/g);
+                if (rgbValues && rgbValues.length === 3) {
+                    const r = parseInt(rgbValues[0]);
+                    const g = parseInt(rgbValues[1]);
+                    const b = parseInt(rgbValues[2]);
+                    
+                    const hex = '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+                    
+                    document.getElementById('colorResult').innerHTML = `
+                        <strong>RGB:</strong> rgb(${r}, ${g}, ${b})<br>
+                        <strong>HEX:</strong> ${hex}
+                    `;
+                    preview.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+                    preview.style.display = 'block';
+                } else {
+                    document.getElementById('colorResult').innerText = 'Error: Invalid RGB format. Use format: rgb(255, 255, 255)';
+                    preview.style.display = 'none';
+                }
+            } else {
+                document.getElementById('colorResult').innerText = 'Error: Please enter a valid HEX (e.g., #FF0000) or RGB (e.g., rgb(255, 0, 0)) color';
+                preview.style.display = 'none';
+            }
+            
+            document.getElementById('colorResult').style.display = 'block';
+        }
+        
+        // Unit Converter
+        function convertUnit() {
+            const value = parseFloat(document.getElementById('unitValue').value);
+            const fromUnit = document.getElementById('unitFrom').value;
+            const toUnit = document.getElementById('unitTo').value;
+            
+            if (isNaN(value)) {
+                document.getElementById('unitResult').innerText = 'Please enter a valid number';
+                document.getElementById('unitResult').style.display = 'block';
+                return;
+            }
+            
+            // Convert to meters first (base unit)
+            let meters;
+            switch(fromUnit) {
+                case 'cm': meters = value / 100; break;
+                case 'm': meters = value; break;
+                case 'km': meters = value * 1000; break;
+                case 'in': meters = value * 0.0254; break;
+                case 'ft': meters = value * 0.3048; break;
+                case 'mi': meters = value * 1609.34; break;
+            }
+            
+            // Convert from meters to target unit
+            let result;
+            switch(toUnit) {
+                case 'cm': result = meters * 100; break;
+                case 'm': result = meters; break;
+                case 'km': result = meters / 1000; break;
+                case 'in': result = meters / 0.0254; break;
+                case 'ft': result = meters / 0.3048; break;
+                case 'mi': result = meters / 1609.34; break;
+            }
+            
+            document.getElementById('unitResult').innerHTML = `
+                <strong>${value} ${fromUnit}</strong> = <strong>${result.toFixed(4)} ${toUnit}</strong>
+            `;
+            document.getElementById('unitResult').style.display = 'block';
+        }
+        
+        // Age Calculator
+        function calculateAge() {
+            const birthDate = new Date(document.getElementById('birthDate').value);
+            const today = new Date();
+            
+            if (isNaN(birthDate.getTime())) {
+                document.getElementById('ageResult').innerText = 'Please select a valid date';
+                document.getElementById('ageResult').style.display = 'block';
+                return;
+            }
+            
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+            
+            if (days < 0) {
+                months--;
+                // Get days in previous month
+                const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            // Calculate total days
+            const timeDiff = today.getTime() - birthDate.getTime();
+            const totalDays = Math.floor(timeDiff / (1000 * 3600 * 24));
+            
+            document.getElementById('ageResult').innerHTML = `
+                <strong>Your age is:</strong><br>
+                ${years} years, ${months} months, and ${days} days<br>
+                <strong>Total days:</strong> ${totalDays}
+            `;
+            document.getElementById('ageResult').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
